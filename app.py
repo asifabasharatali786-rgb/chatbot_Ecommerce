@@ -51,7 +51,7 @@ system_instruction = (
 def generate_with_groq(api_key: str, user_prompt: str) -> str:
     client = Groq(api_key=api_key)
     completion = client.chat.completions.create(
-        model="llama-3.1-8b-instant",
+        model="llama-3.3-70b-versatile",
         messages=[
             {"role": "system", "content": system_instruction},
             {"role": "user", "content": user_prompt},
@@ -63,7 +63,7 @@ def generate_with_groq(api_key: str, user_prompt: str) -> str:
 def generate_with_gemini(api_key: str, user_prompt: str) -> str:
     client = genai.Client(api_key=api_key)
     response = client.models.generate_content(
-        model="gemini-3.5-flash-lite",
+        model= "gemini-1.5-flash",
         contents=user_prompt,
         config={
             "system_instruction": system_instruction,
